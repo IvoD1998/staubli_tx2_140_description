@@ -1,0 +1,182 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+  <xacro:include filename="$(find staubli_tx2_140_description)/urdf/common_materials.xacro"/>
+
+  <xacro:macro name="staubli_tx2_140" params="prefix">
+    <!-- links: main serial chain -->
+    <link name="${prefix}_base_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/visual/base_link.stl"/>
+        </geometry>
+        <xacro:material_staubli_ral_melon_yellow/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/collision/base_link.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_link_1">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/visual/link_1.stl"/>
+        </geometry>
+        <xacro:material_staubli_ral_melon_yellow/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/collision/link_1.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_link_2">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/visual/link_2.stl"/>
+        </geometry>
+        <xacro:material_staubli_ral_melon_yellow/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/collision/link_2.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_link_3">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/visual/link_3.stl"/>
+        </geometry>
+        <xacro:material_staubli_ral_melon_yellow/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/collision/link_3.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_link_4">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/visual/link_4.stl"/>
+        </geometry>
+        <xacro:material_staubli_ral_melon_yellow/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/collision/link_4.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_link_5">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/visual/link_5.stl"/>
+        </geometry>
+        <xacro:material_staubli_ral_melon_yellow/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/collision/link_5.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_link_6">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/visual/link_6.stl"/>
+        </geometry>
+        <xacro:material_staubli_ral_melon_yellow/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://staubli_tx2_140_description/meshes/collision/link_6.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- joints: main serial chain -->
+    <joint name="${prefix}_joint_1" type="revolute">
+      <parent link="${prefix}_base_link"/>
+      <child link="${prefix}_link_1"/>
+      <origin xyz="0 0 0.5497" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${radians(-180)}" upper="${radians(180)}" effort="126.0" velocity="${radians(165)}"/>
+    </joint>
+    <joint name="${prefix}_joint_2" type="revolute">
+      <parent link="${prefix}_link_1"/>
+      <child link="${prefix}_link_2"/>
+      <origin xyz="0.150 0 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="${radians(-125)}" upper="${radians(150)}" effort="47.0" velocity="${radians(150)}"/>
+    </joint>
+    <joint name="${prefix}_joint_3" type="revolute">
+      <parent link="${prefix}_link_2"/>
+      <child link="${prefix}_link_3"/>
+      <origin xyz="0 0 0.625" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="${radians(-140)}" upper="${radians(150)}" effort="32.0" velocity="${radians(190)}"/>
+    </joint>
+    <joint name="${prefix}_joint_4" type="revolute">
+      <parent link="${prefix}_link_3"/>
+      <child link="${prefix}_link_4"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${radians(-270)}" upper="${radians(270)}" effort="7.0" velocity="${radians(295)}"/>
+    </joint>
+    <joint name="${prefix}_joint_5" type="revolute">
+      <parent link="${prefix}_link_4"/>
+      <child link="${prefix}_link_5"/>
+      <origin xyz="0 0 0.625" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="${radians(-110)}" upper="${radians(135)}" effort="8.0" velocity="${radians(260)}"/>
+    </joint>
+    <joint name="${prefix}_joint_6" type="revolute">
+      <parent link="${prefix}_link_5"/>
+      <child link="${prefix}_link_6"/>
+      <origin xyz="0 0 0.110" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${radians(-270)}" upper="${radians(270)}" effort="2.0" velocity="${radians(440)}"/>
+    </joint>
+
+    <!-- ROS-Industrial 'base' frame: base_link to Staubli World Coordinates transform -->
+    <link name="${prefix}_base" />
+    <joint name="${prefix}_base_link-base" type="fixed">
+      <origin xyz="0 0 0.5497" rpy="0 0 0"/>
+      <parent link="${prefix}_base_link"/>
+      <child link="${prefix}_base"/>
+    </joint>
+
+    <!-- ROS-Industrial 'flange' frame: attachment point for EEF models -->
+    <link name="${prefix}_flange" />
+    <joint name="${prefix}_joint_6-flange" type="fixed">
+      <origin xyz="0 0 0" rpy="0 ${radians(-90.0)} 0" />
+      <parent link="${prefix}_link_6" />
+      <child link="${prefix}_flange" />
+    </joint>
+
+    <!-- ROS-Industrial 'tool0' frame: all-zeros tool frame -->
+    <link name="${prefix}_tool0" />
+    <joint name="${prefix}_flange-tool0" type="fixed">
+      <origin xyz="0 0 0" rpy="0 ${radians(90.0)} 0" />
+      <parent link="${prefix}_flange" />
+      <child link="${prefix}_tool0" />
+    </joint>
+
+  </xacro:macro>
+</robot>
